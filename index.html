@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elderly Healthcare & Government Schemes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #2c7be5;
+      --primary-dark: #1a68d1;
+      --secondary: #00d97e;
+      --light: #f9fbfd;
+      --dark: #2d3748;
+      --gray: #718096;
+      --light-gray: #edf2f7;
+      --danger: #e63757;
+      --warning: #f6c343;
+      --success: #00b894;
+    }
+
+    body {
+      background: linear-gradient(135deg, #eef5ff 0%, #f0f9ff 100%);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .header h1 {
+      color: var(--primary);
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .header p {
+      color: var(--gray);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--light-gray);
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(44, 123, 229, 0.1);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(44, 123, 229, 0.3);
+    }
+
+    .btn-block {
+      display: block;
+      width: 100%;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .btn-language {
+      padding: 15px 25px;
+      background: white;
+      color: var(--dark);
+      border: 2px solid var(--light-gray);
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .btn-language:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-language.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .scheme-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .scheme-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid var(--light-gray);
+      text-align: left;
+    }
+
+    .scheme-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .scheme-card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .scheme-card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    .scheme-icon {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal.hidden {
+      display: none;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 700px;
+      text-align: left;
+      overflow-y: auto;
+      max-height: 90vh;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--danger);
+      transition: color 0.3s ease;
+    }
+
+    .close:hover {
+      color: #c41e3a;
+    }
+
+    .modal-header {
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .modal-header h2 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 5px;
+    }
+
+    .modal-body {
+      margin-bottom: 25px;
+    }
+
+    .modal-section {
+      margin-bottom: 20px;
+    }
+
+    .modal-section h3 {
+      color: var(--dark);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-section ol, .modal-section ul {
+      padding-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    .modal-section li {
+      margin-bottom: 8px;
+    }
+
+    .link-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      background: var(--light-gray);
+      color: var(--dark);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .progress-bar {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin: 40px 0;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .progress-bar::before {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--light-gray);
+      z-index: 1;
+    }
+
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: var(--primary);
+      z-index: 2;
+      transition: width 0.5s ease;
+    }
+
+    .progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 3;
+    }
+
+    .progress-step.active .step-icon {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .step-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .step-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gray);
+    }
+
+    .progress-step.active .step-label {
+      color: var(--primary);
+    }
+
+    .user-greeting {
+      background: linear-gradient(135deg, #e8f5e8 0%, #f1f8e9 100%);
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin: 15px 0;
+      border-left: 4px solid var(--success);
+      font-weight: 600;
+    }
+
+    .help-section {
+      background: #fff3e0;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      border-left: 4px solid var(--warning);
+    }
+
+    .help-section h3 {
+      color: #e65100;
+      margin-top: 0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .scheme-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .btn-group {
+        flex-direction: column;
+      }
+      
+      .btn-language {
+        min-width: 100%;
+      }
+      
+      .progress-bar {
+        margin: 30px 10px;
+      }
+      
+      .header h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* Animation for page transitions */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:not(.hidden) {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .gender-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .gender-option {
+      flex: 1;
+      text-align: center;
+    }
+
+    .gender-option input {
+      display: none;
+    }
+
+    .gender-option label {
+      display: block;
+      padding: 12px;
+      border: 2px solid var(--light-gray);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .gender-option input:checked + label {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .optional-field {
+      color: var(--gray);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-heartbeat"></i> Elderly Healthcare & Government Schemes</h1>
+      <p>Access information about healthcare benefits and pension schemes tailored for senior citizens</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-step active">
+        <div class="step-icon">1</div>
+        <div class="step-label">Language</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-icon">2</div>
+        <div class="step-label">Personal Details</div>
+      </div>
+      <div class="progress-step">
+        <div class="step-icon">3</div>
+        <div class="step-label">Schemes</div>
+      </div>
+    </div>
+
+    <!-- Page 1: Language Selection -->
+    <div class="card" id="page1">
+      <h2><i class="fas fa-globe"></i> Choose Your Language</h2>
+      <p>Select your preferred language for scheme information</p>
+      
+      <div class="btn-group">
+        <button class="btn-language active" onclick="setLanguage('en')">
+          <i class="fas fa-language"></i> English
+        </button>
+        <button class="btn-language" onclick="setLanguage('te')">
+          <i class="fas fa-language"></i> తెలుగు (Telugu)
+        </button>
+      </div>
+      
+      <div style="margin-top: 30px;">
+        <button class="btn btn-block" onclick="nextPage()">Continue <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Page 2: Personal Details -->
+    <div class="card hidden" id="page2">
+      <h2><i class="fas fa-user-circle"></i> Personal Information</h2>
+      <p>Please provide your basic details to proceed</p>
+      
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" class="form-control" placeholder="Enter your age" min="1" max="120" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="gender">Gender</label>
+        <div class="gender-group">
+          <div class="gender-option">
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">Male</label>
+          </div>
+          <div class="gender-option">
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+          </div>
+          <div class="gender-option">
+            <input type="radio" id="other" name="gender" value="other">
+            <label for="other">Other</label>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="aadhaar">Aadhaar Number <span class="optional-field">(Optional)</span></label>
+        <input type="text" id="aadhaar" class="form-control" placeholder="Enter 12-digit Aadhaar number" maxlength="12">
+        <small style="color: var(--gray); margin-top: 5px; display: block;">We use this to verify your eligibility for schemes (optional)</small>
+      </div>
+      
+      <div style="margin-top: 30px; display: flex; gap: 15px;">
+        <button class="btn" onclick="prevPage()"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="btn" onclick="nextPage()">Continue <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Page 3: Schemes -->
+    <div class="card hidden" id="page3">
+      <h2><i class="fas fa-hand-holding-heart"></i> Available Government Schemes</h2>
+      <p>Click on any scheme to view detailed information, eligibility, and application process</p>
+      
+      <div class="scheme-list">
+        <div class="scheme-card" onclick="openModal('aarogyasri')">
+          <div class="scheme-icon">
+            <i class="fas fa-hospital-user"></i>
+          </div>
+          <h3>Aarogyasri (Dr. NTR Vaidya Seva)</h3>
+          <p>Health insurance scheme providing financial protection for medical treatments</p>
+        </div>
+        
+        <div class="scheme-card" onclick="openModal('ntr')">
+          <div class="scheme-icon">
+            <i class="fas fa-hand-holding-usd"></i>
+          </div>
+          <h3>NTR Bharosa Pension Scheme</h3>
+          <p>Financial assistance for elderly citizens through monthly pension</p>
+        </div>
+        
+        <div class="scheme-card" onclick="openModal('nphce')">
+          <div class="scheme-icon">
+            <i class="fas fa-stethoscope"></i>
+          </div>
+          <h3>NPHCE - Elderly Health Care</h3>
+          <p>National Programme for Health Care of the Elderly</p>
+        </div>
+        
+        <div class="scheme-card" onclick="openModal('pmjy')">
+          <div class="scheme-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Pradhan Mantri Jan Arogya Yojana</h3>
+          <p>Health insurance scheme providing coverage for hospitalization</p>
+        </div>
+        
+        <div class="scheme-card" onclick="openModal('ignoaps')">
+          <div class="scheme-icon">
+            <i class="fas fa-rupee-sign"></i>
+          </div>
+          <h3>IGNOAPS - Indira Gandhi National Old Age Pension Scheme</h3>
+          <p>Pension scheme for elderly citizens belonging to below poverty line</p>
+        </div>
+        
+        <div class="scheme-card" onclick="openModal('rsby')">
+          <div class="scheme-icon">
+            <i class="fas fa-file-medical"></i>
+          </div>
+          <h3>Rashtriya Swasthya Bima Yojana</h3>
+          <p>Health insurance for unorganized sector workers</p>
+        </div>
+      </div>
+      
+      <div style="margin-top: 30px;">
+        <button class="btn" onclick="prevPage()"><i class="fas fa-arrow-left"></i> Back</button>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2023 Elderly Healthcare & Government Schemes Awareness Portal</p>
+      <p>For assistance, call our helpline: <strong>1800-123-4567</strong></p>
+    </div>
+  </div>
+
+  <script>
+    let language = "en";
+    let currentPage = 1;
+    let userName = "";
+
+    function nextPage() {
+      if (currentPage === 2) {
+        const name = document.getElementById("name").value;
+        const age = document.getElementById("age").value;
+        const gender = document.querySelector('input[name="gender"]:checked');
+        
+        if (!name || !age || !gender) {
+          alert("Please fill in all required fields");
+          return;
+        }
+        
+        if (age < 60) {
+          alert("Note: Some schemes are available only for citizens aged 60 and above");
+        }
+        
+        userName = name;
+      }
+      
+      document.getElementById(`page${currentPage}`).classList.add("hidden");
+      currentPage++;
+      document.getElementById(`page${currentPage}`).classList.remove("hidden");
+      updateProgressBar();
+    }
+
+    function prevPage() {
+      document.getElementById(`page${currentPage}`).classList.add("hidden");
+      currentPage--;
+      document.getElementById(`page${currentPage}`).classList.remove("hidden");
+      updateProgressBar();
+    }
+
+    function updateProgressBar() {
+      const progressSteps = document.querySelectorAll('.progress-step');
+      const progressBar = document.querySelector('.progress-bar::after');
+      
+      progressSteps.forEach((step, index) => {
+        if (index < currentPage) {
+          step.classList.add('active');
+        } else {
+          step.classList.remove('active');
+        }
+      });
+      
+      // Update progress bar width
+      const progressBarElement = document.querySelector('.progress-bar');
+      if (progressBarElement) {
+        const width = ((currentPage - 1) / 2) * 100;
+        progressBarElement.style.setProperty('--progress-width', `${width}%`);
+      }
+    }
+
+    function setLanguage(lang) {
+      language = lang;
+      
+      // Update active button
+      document.querySelectorAll('.btn-language').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Update content based on language
+      updateContentForLanguage();
+    }
+
+    function updateContentForLanguage() {
+      // Update page 1 content
+      const page1Title = document.querySelector('#page1 h2');
+      const page1Subtitle = document.querySelector('#page1 p');
+      
+      // Update page 2 content
+      const page2Title = document.querySelector('#page2 h2');
+      const page2Subtitle = document.querySelector('#page2 p');
+      const nameLabel = document.querySelector('label[for="name"]');
+      const ageLabel = document.querySelector('label[for="age"]');
+      const genderLabel = document.querySelector('label[for="gender"]');
+      const aadhaarLabel = document.querySelector('label[for="aadhaar"]');
+      const aadhaarOptional = document.querySelector('.optional-field');
+      const maleLabel = document.querySelector('label[for="male"]');
+      const femaleLabel = document.querySelector('label[for="female"]');
+      const otherLabel = document.querySelector('label[for="other"]');
+      
+      // Update page 3 content
+      const page3Title = document.querySelector('#page3 h2');
+      const page3Subtitle = document.querySelector('#page3 p');
+      const schemeCards = document.querySelectorAll('.scheme-card h3');
+      const schemeDescriptions = document.querySelectorAll('.scheme-card p');
+      
+      if (language === "te") {
+        // Page 1 - Language Selection
+        page1Title.innerHTML = '<i class="fas fa-globe"></i> మీ భాషను ఎంచుకోండి';
+        page1Subtitle.innerText = 'పథకం సమాచారం కోసం మీకు నచ్చిన భాషను ఎంచుకోండి';
+        
+        // Page 2 - Personal Information
+        page2Title.innerHTML = '<i class="fas fa-user-circle"></i> వ్యక్తిగత సమాచారం';
+        page2Subtitle.innerText = 'కొనసాగడానికి దయచేసి మీ ప్రాథమిక వివరాలను అందించండి';
+        nameLabel.innerText = 'పూర్తి పేరు';
+        ageLabel.innerText = 'వయస్సు';
+        genderLabel.innerText = 'లింగం';
+        aadhaarLabel.innerHTML = 'ఆధార్ నంబర్ <span class="optional-field">(ఐచ్ఛికం)</span>';
+        maleLabel.innerText = 'పురుషుడు';
+        femaleLabel.innerText = 'స్త్రీ';
+        otherLabel.innerText = 'ఇతర';
+        
+        // Page 3 - Schemes
+        page3Title.innerHTML = '<i class="fas fa-hand-holding-heart"></i> అందుబాటులో ఉన్న ప్రభుత్వ పథకాలు';
+        page3Subtitle.innerText = 'వివరాలను, అర్హతను మరియు దరఖాస్తు ప్రక్రియను చూడటానికి ఏదైనా పథకంపై క్లిక్ చేయండి';
+        
+        // Scheme cards
+        schemeCards[0].innerText = 'ఆరోగ్యశ్రీ (డాక్టర్ ఎన్టీఆర్ వైద్య సేవ)';
+        schemeDescriptions[0].innerText = 'వైద్య చికిత్సలకు ఆర్థిక రక్షణను అందించే ఆరోగ్య బీమా పథకం';
+        
+        schemeCards[1].innerText = 'ఎన్టీఆర్ భరోసా పెన్షన్ పథకం';
+        schemeDescriptions[1].innerText = 'వృద్ధ పౌరులకు నెలవారీ పెన్షన్ ద్వారా ఆర్థిక సహాయం';
+        
+        schemeCards[2].innerText = 'ఎన్పీహెచ్సీఈ - వృద్ధుల ఆరోగ్య సంరక్షణ';
+        schemeDescriptions[2].innerText = 'వృద్ధుల ఆరోగ్య సంరక్షణ కోసం జాతీయ కార్యక్రమం';
+        
+        schemeCards[3].innerText = 'ప్రధాన మంత్రి జన ఆరోగ్య యోజన';
+        schemeDescriptions[3].innerText = 'ఆసుపత్రిలో చేరడానికి కవరేజీని అందించే ఆరోగ్య బీమా పథకం';
+        
+        schemeCards[4].innerText = 'ఇందిరా గాంధీ జాతీయ వృద్ధాప్య పెన్షన్ పథకం';
+        schemeDescriptions[4].innerText = 'పేదరిక రేఖకు దిగువన ఉన్న వృద్ధ పౌరులకు పెన్షన్ పథకం';
+        
+        schemeCards[5].innerText = 'రాష్ట్రీయ స్వాస్థ్య బీమా యోజన';
+        schemeDescriptions[5].innerText = 'అసంఘటిత రంగ కార్మికులకు ఆరోగ్య బీమా';
+      } else {
+        // Page 1 - Language Selection
+        page1Title.innerHTML = '<i class="fas fa-globe"></i> Choose Your Language';
+        page1Subtitle.innerText = 'Select your preferred language for scheme information';
+        
+        // Page 2 - Personal Information
+        page2Title.innerHTML = '<i class="fas fa-user-circle"></i> Personal Information';
+        page2Subtitle.innerText = 'Please provide your basic details to proceed';
+        nameLabel.innerText = 'Full Name';
+        ageLabel.innerText = 'Age';
+        genderLabel.innerText = 'Gender';
+        aadhaarLabel.innerHTML = 'Aadhaar Number <span class="optional-field">(Optional)</span>';
+        maleLabel.innerText = 'Male';
+        femaleLabel.innerText = 'Female';
+        otherLabel.innerText = 'Other';
+        
+        // Page 3 - Schemes
+        page3Title.innerHTML = '<i class="fas fa-hand-holding-heart"></i> Available Government Schemes';
+        page3Subtitle.innerText = 'Click on any scheme to view detailed information, eligibility, and application process';
+        
+        // Scheme cards
+        schemeCards[0].innerText = 'Aarogyasri (Dr. NTR Vaidya Seva)';
+        schemeDescriptions[0].innerText = 'Health insurance scheme providing financial protection for medical treatments';
+        
+        schemeCards[1].innerText = 'NTR Bharosa Pension Scheme';
+        schemeDescriptions[1].innerText = 'Financial assistance for elderly citizens through monthly pension';
+        
+        schemeCards[2].innerText = 'NPHCE - Elderly Health Care';
+        schemeDescriptions[2].innerText = 'National Programme for Health Care of the Elderly';
+        
+        schemeCards[3].innerText = 'Pradhan Mantri Jan Arogya Yojana';
+        schemeDescriptions[3].innerText = 'Health insurance scheme providing coverage for hospitalization';
+        
+        schemeCards[4].innerText = 'IGNOAPS - Indira Gandhi National Old Age Pension Scheme';
+        schemeDescriptions[4].innerText = 'Pension scheme for elderly citizens belonging to below poverty line';
+        
+        schemeCards[5].innerText = 'Rashtriya Swasthya Bima Yojana';
+        schemeDescriptions[5].innerText = 'Health insurance for unorganized sector workers';
+      }
+    }
+
+    function openModal(scheme) {
+      const modal = document.getElementById("modal");
+      const body = document.getElementById("modal-body");
+
+      let content = "";
+
+      // Aarogyasri Scheme
+      if (scheme === "aarogyasri") {
+        if (language === "te") {
+          content = `
+            <div class="modal-header">
+              <h2>🩺 ఆరోగ్యశ్రీ (డాక్టర్ ఎన్టీఆర్ వైద్య సేవ)</h2>
+              <p>వైద్య చికిత్సలకు ఆర్థిక రక్షణను అందించే ఆరోగ్య బీమా పథకం</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">గౌరవనీయ ${userName}</div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-link"></i> అధికారిక లింకులు</h3>
+                <div class="link-group">
+                  <a href="https://drntrvaidyaseva.ap.gov.in/" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> అధికారిక పోర్టల్‌ను సందర్శించండి
+                  </a>
+                  <a href="https://youtu.be/SnrME5mbDTc?si=u51Bi0__EsI917da" target="_blank" class="link-btn">
+                    <i class="fab fa-youtube"></i> ట్యుటోరియల్ చూడండి
+                  </a>
+                </div>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-list-ol"></i> దరఖాస్తు దశలు</h3>
+                <ol>
+                  <li>ఆధార్, రేషన్ కార్డ్ మరియు బ్యాంక్ వివరాలు సిద్ధంగా ఉంచండి</li>
+                  <li>అధికారిక పోర్టల్‌ను సందర్శించి "కొత్త నమోదు"పై క్లిక్ చేయండి</li>
+                  <li>మీ వివరాలను జాగ్రత్తగా పూరించండి</li>
+                  <li>ధృవీకరణ కోసం అవసరమైన డాక్యుమెంట్లను సమర్పించండి</li>
+                  <li>మీ రిజిస్ట్రేషన్/రిఫరెన్స్ నంబర్‌ను సేవ్ చేసుకోండి</li>
+                  <li>నిర్ధారణ SMS/ఇమెయిల్ కోసం వేచి ఉండండి</li>
+                </ol>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-file-alt"></i> అవసరమైన డాక్యుమెంట్స్</h3>
+                <ul>
+                  <li>ఆధార్ కార్డ్</li>
+                  <li>రేషన్ కార్డ్</li>
+                  <li>చిరునామా రుజువు</li>
+                  <li>బ్యాంక్ పాస్‌బుక్</li>
+                  <li>ఆదాయ ధ్రువపత్రం</li>
+                  <li>ఇటీవలి పాస్పోర్ట్ ఫోటో</li>
+                </ul>
+              </div>
+              
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> సహాయం కావాలా?</h3>
+                <p>టోల్ ఫ్రీ నంబర్: <strong>104</strong> (24/7 అందుబాటులో ఉంది)</p>
+              </div>
+            </div>
+          `;
+        } else {
+          content = `
+            <div class="modal-header">
+              <h2>🩺 Aarogyasri (Dr. NTR Vaidya Seva)</h2>
+              <p>Health insurance scheme providing financial protection for medical treatments</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">Respected ${userName}</div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-link"></i> Official Links</h3>
+                <div class="link-group">
+                  <a href="https://drntrvaidyaseva.ap.gov.in/" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> Visit Official Portal
+                  </a>
+                  <a href="https://youtu.be/SnrME5mbDTc?si=u51Bi0__EsI917da" target="_blank" class="link-btn">
+                    <i class="fab fa-youtube"></i> Watch Tutorial
+                  </a>
+                </div>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-list-ol"></i> Application Steps</h3>
+                <ol>
+                  <li>Keep Aadhaar, ration card, and bank details ready</li>
+                  <li>Visit the official portal and click "New Enrollment"</li>
+                  <li>Fill in your details carefully</li>
+                  <li>Submit required documents for verification</li>
+                  <li>Save your registration/reference number</li>
+                  <li>Wait for confirmation SMS/email</li>
+                </ol>
+              </div>
+              
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> Need Help?</h3>
+                <p>Toll Free Number: <strong>104</strong> (Available 24/7)</p>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // NTR Bharosa Pension Scheme
+      else if (scheme === "ntr") {
+        if (language === "te") {
+          content = `
+            <div class="modal-header">
+              <h2>💰 ఎన్టీఆర్ భరోసా పెన్షన్ పథకం</h2>
+              <p>వృద్ధ పౌరులకు నెలవారీ పెన్షన్ ద్వారా ఆర్థిక సహాయం</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">గౌరవనీయ ${userName}</div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-link"></i> అధికారిక లింకులు</h3>
+                <div class="link-group">
+                  <a href="https://sspensions.ap.gov.in/" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> అధికారిక పోర్టల్‌ను సందర్శించండి
+                  </a>
+                  <a href="https://youtu.be/sPvo7_3qsxk?si=1Lb-Nuurclu1jGvO" target="_blank" class="link-btn">
+                    <i class="fab fa-youtube"></i> ట్యుటోరియల్ చూడండి
+                  </a>
+                </div>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-list-ol"></i> దరఖాస్తు దశలు</h3>
+                <ol>
+                  <li>అర్హతను తనిఖీ చేయండి (60 సంవత్సరాలు పైబడి, AP నివాసి)</li>
+                  <li>ఆధార్, రేషన్ కార్డ్, DOB రుజువు, బ్యాంక్ పాస్‌బుక్ సిద్ధంగా ఉంచండి</li>
+                  <li>పోర్టల్‌లో "కొత్త దరఖాస్తు" → "వృద్ధాప్య పెన్షన్" పై క్లిక్ చేయండి</li>
+                  <li>దరఖాస్తు ఫారమ్‌ను సరైన వివరాలతో నింపండి</li>
+                  <li>ఆన్‌లైన్‌లో లేదా మీసేవ కేంద్రంలో ఫారమ్‌ను సమర్పించండి</li>
+                  <li>రిఫరెన్స్ నంబర్ ఉపయోగించి దరఖాస్తు స్థితిని ట్రాక్ చేయండి</li>
+                </ol>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-file-alt"></i> అవసరమైన డాక్యుమెంట్స్</h3>
+                <ul>
+                  <li>ఆధార్ కార్డ్</li>
+                  <li>రేషన్ కార్డ్</li>
+                  <li>బ్యాంక్ పాస్‌బుక్</li>
+                  <li>పుట్టిన తేదీ రుజువు</li>
+                  <li>నివాస ధ్రువపత్రం</li>
+                  <li>పాస్పోర్ట్ సైజు ఫోటోలు (2)</li>
+                  <li>ఆదాయ ధ్రువపత్రం</li>
+                </ul>
+              </div>
+              
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> సహాయం కావాలా?</h3>
+                <p>టోల్ ఫ్రీ నంబర్: <strong>1100</strong> (24/7 అందుబాటులో ఉంది)</p>
+              </div>
+            </div>
+          `;
+        } else {
+          content = `
+            <div class="modal-header">
+              <h2>💰 NTR Bharosa Pension Scheme</h2>
+              <p>Financial assistance for elderly citizens through monthly pension</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">Respected ${userName}</div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-link"></i> Official Links</h3>
+                <div class="link-group">
+                  <a href="https://sspensions.ap.gov.in/" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> Visit Official Portal
+                  </a>
+                  <a href="https://youtu.be/sPvo7_3qsxk?si=1Lb-Nuurclu1jGvO" target="_blank" class="link-btn">
+                    <i class="fab fa-youtube"></i> Watch Tutorial
+                  </a>
+                </div>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-list-ol"></i> Application Steps</h3>
+                <ol>
+                  <li>Check eligibility (above 60 years, resident of AP)</li>
+                  <li>Keep Aadhaar, ration card, DOB proof, bank passbook ready</li>
+                  <li>Click "New Application" → "Old Age Pension" on portal</li>
+                  <li>Fill the application form with correct details</li>
+                  <li>Submit the form online or visit MeeSeva Center</li>
+                  <li>Track application status using reference number</li>
+                </ol>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-file-alt"></i> Required Documents</h3>
+                <ul>
+                  <li>Aadhaar card</li>
+                  <li>Ration card</li>
+                  <li>Bank passbook</li>
+                  <li>Date of Birth proof</li>
+                  <li>Residence certificate</li>
+                  <li>Passport size photos (2)</li>
+                  <li>Income certificate</li>
+                </ul>
+              </div>
+              
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> Need Help?</h3>
+                <p>Toll Free Number: <strong>1100</strong> (Available 24/7)</p>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // NPHCE Scheme
+      else if (scheme === "nphce") {
+        if (language === "te") {
+          content = `
+            <div class="modal-header">
+              <h2>🏥 ఎన్పీహెచ్సీఈ - వృద్ధుల ఆరోగ్య సంరక్షణ</h2>
+              <p>వృద్ధుల ఆరోగ్య సంరక్షణ కోసం జాతీయ కార్యక్రమం</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">గౌరవనీయ ${userName}</div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-link"></i> అధికారిక లింకులు</h3>
+                <div class="link-group">
+                  <a href="https://dghs.mohfw.gov.in/national-programme-for-the-health-care-of-the-elderly.php" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> అధికారిక పోర్టల్‌ను సందర్శించండి
+                  </a>
+                  <a href="https://youtu.be/YIpR3M_wkWo?si=XVwzkR8YDylf3RG9" target="_blank" class="link-btn">
+                    <i class="fab fa-youtube"></i> ట్యుటోరియల్ చూడండి
+                  </a>
+                </div>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-list-ol"></i> ప్రయోజనాలను పొందే దశలు</h3>
+                <ol>
+                  <li>మీకు దగ్గరలోని ప్రైమరీ హెల్త్ సెంటర్ (PHC) లేదా నోడల్ ఆఫీసర్‌ను సంప్రదించండి</li>
+                  <li>నమోదు కోసం ఆధార్ మరియు వైద్య రికార్డులను తీసుకెళ్లండి</li>
+                  <li>PHC నిర్వహించే ఉచిత ఆరోగ్య పరీక్షా శిబిరాలకు హాజరు కావాలి</li>
+                  <li>వృద్ధాప్య సమస్యలకు ఉచిత మందులను పొందండి</li>
+                  <li>బెడ్‌పై ఉన్న వృద్ధులకు ఇంటి వద్దకే సంరక్షణ సేవలు అందుబాటులో ఉంటాయి</li>
+                </ol>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-file-alt"></i> అవసరమైన డాక్యుమెంట్స్</h3>
+                <ul>
+                  <li>ఆధార్ కార్డ్</li>
+                  <li>వైద్య రికార్డులు</li>
+                  <li>సంప్రదింపు నంబర్</li>
+                  <li>వయస్సు రుజువు డాక్యుమెంట్</li>
+                  <li>రేషన్ కార్డ్ (గుర్తింపు కోసం)</li>
+                </ul>
+              </div>
+              
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> సహాయం కావాలా?</h3>
+                <p>జాతీయ ఆరోగ్య మిషన్ హెల్ప్‌లైన్: <strong>1800-180-1104</strong></p>
+              </div>
+            </div>
+          `;
+        } else {
+          content = `
+            <div class="modal-header">
+              <h2>🏥 NPHCE - Elderly Health Care Programme</h2>
+              <p>National Programme for Health Care of the Elderly</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">Respected ${userName}</div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-link"></i> Official Links</h3>
+                <div class="link-group">
+                  <a href="https://dghs.mohfw.gov.in/national-programme-for-the-health-care-of-the-elderly.php" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> Visit Official Portal
+                  </a>
+                  <a href="https://youtu.be/YIpR3M_wkWo?si=XVwzkR8YDylf3RG9" target="_blank" class="link-btn">
+                    <i class="fab fa-youtube"></i> Watch Tutorial
+                  </a>
+                </div>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-list-ol"></i> Steps to Avail Benefits</h3>
+                <ol>
+                  <li>Find your nearest Primary Health Center (PHC) or Nodal Officer</li>
+                  <li>Carry Aadhaar and medical records for registration</li>
+                  <li>Attend free health screening camp organized by PHC</li>
+                  <li>Avail free medicines for chronic diseases</li>
+                  <li>Services include Domiciliary visits for home-bound elderly</li>
+                </ol>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-file-alt"></i> Required Documents</h3>
+                <ul>
+                  <li>Aadhaar card</li>
+                  <li>Medical records</li>
+                  <li>Contact number</li>
+                  <li>Age proof document</li>
+                  <li>Ration card (for identification)</li>
+                </ul>
+              </div>
+              
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> Need Help?</h3>
+                <p>National Health Mission Helpline: <strong>1800-180-1104</strong></p>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // PM-JAY Scheme
+      else if (scheme === "pmjy") {
+        if (language === "te") {
+          content = `
+            <div class="modal-header">
+              <h2>🛡️ ప్రధాన మంత్రి జన ఆరోగ్య యోజన (PM-JAY)</h2>
+              <p>ప్రతి కుటుంబానికి ₹5 లక్షల వరకు ఆరోగ్య కవరేజీని అందించే జాతీయ ఆరోగ్య రక్షణ పథకం</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">గౌరవనీయ ${userName}</div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-link"></i> అధికారిక లింకులు</h3>
+                <div class="link-group">
+                  <a href="https://pmjay.gov.in/" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> అధికారిక పోర్టల్‌ను సందర్శించండి
+                  </a>
+                <a href="https://youtu.be/rmLfdeUCXfM?si=bIQGF5J5LYMttjUA" target="_blank" class="link-btn">
+                    <i class="fab fa-youtube"></i> ట్యుటోరియల్ చూడండి
+                  </a>
+
+                </div>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-info-circle"></i> పథకం వివరాలు</h3>
+                <ul>
+                  <li>ప్రతి కుటుంబానికి ఏటా ₹5 లక్షల వరకు ఉచిత హాస్పిటలైజేషన్ కవరేజీ</li>
+                  <li>సుమారు 1,573 వైద్య ప్రక్రియలు మరియు చికిత్సలు కవర్ చేయబడతాయి</li>
+                  <li>వయస్సు, లింగం లేదా కుటుంబ పరిమాణంపై పరిమితులు లేవు</li>
+                  <li>SECC 2011 డేటా ఆధారంగా పేద మరియు బలహీన కుటుంబాలకు లక్ష్యం</li>
+                </ul>
+              </div>
+
+              <div class="modal-section">
+                <h3><i class="fas fa-file-alt"></i> అర్హతను తనిఖీ చేయండి</h3>
+                <p>మీ అర్హతను తనిఖీ చేయడానికి, అధికారిక పోర్టల్‌ను సందర్శించి, 'Am I Eligible' (నేను అర్హుడినా) పై క్లిక్ చేయండి</p>
+                <ul>
+                  <li>మీ పేరు SECC 2011 డేటాబేస్‌లో ఉండాలి</li>
+                  <li>మీకు ఆయుష్మాన్ కార్డ్ ఉండాలి (నమోదు తర్వాత జారీ చేయబడుతుంది)</li>
+                </ul>
+              </div>
+
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> సహాయం కావాలా?</h3>
+                <p>టోల్ ఫ్రీ హెల్ప్‌లైన్: <strong>14555</strong> లేదా <strong>1800-111-565</strong></p>
+              </div>
+            </div>
+          `;
+        } else {
+          content = `
+            <div class="modal-header">
+              <h2>🛡️ Pradhan Mantri Jan Arogya Yojana (PM-JAY)</h2>
+              <p>A national health protection scheme providing health cover up to ₹5 lakhs per family per year</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">Respected ${userName}</div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-link"></i> Official Links</h3>
+                <div class="link-group">
+                  <a href="https://pmjay.gov.in/" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> Visit Official Portal
+                  </a>
+                  <a href="https://youtu.be/rmLfdeUCXfM?si=bIQGF5J5LYMttjUA" target="_blank" class="link-btn">
+                    <i class="fab fa-youtube"></i> Watch Tutorial
+                  </a>
+
+                </div>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-info-circle"></i> Scheme Details</h3>
+                <ul>
+                  <li>Provides free hospitalization coverage up to ₹5 lakhs per family per year</li>
+                  <li>Covers nearly 1,573 medical packages and treatments</li>
+                  <li>No caps on family size, age, or gender</li>
+                  <li>Targets poor and vulnerable families based on the SECC 2011 database</li>
+                </ul>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-file-alt"></i> Check Eligibility</h3>
+                <p>To check your eligibility, visit the official portal and click 'Am I Eligible'</p>
+                <ul>
+                  <li>Your name must be in the SECC 2011 database</li>
+                  <li>You must possess an Ayushman Card (generated upon enrollment)</li>
+                </ul>
+              </div>
+
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> Need Help?</h3>
+                <p>Toll Free Helpline: <strong>14555</strong> or <strong>1800-111-565</strong></p>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // IGNOAPS Scheme
+      else if (scheme === "ignoaps") {
+        if (language === "te") {
+          content = `
+            <div class="modal-header">
+              <h2>💰 ఇందిరా గాంధీ జాతీయ వృద్ధాప్య పెన్షన్ పథకం (IGNOAPS)</h2>
+              <p>పేదరిక రేఖకు దిగువన ఉన్న వృద్ధ పౌరులకు పెన్షన్ పథకం</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">గౌరవనీయ ${userName}</div>
+              <div class="modal-section">
+                <h3><i class="fas fa-link"></i> అధికారిక లింకులు</h3>
+                <div class="link-group">
+                  <a href="https://web.umang.gov.in/landing/scheme/detail/nsap-indira-gandhi-national-old-age-pension-scheme_nsap-ignoaps.html" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> అధికారిక పోర్టల్‌ను సందర్శించండి
+                  </a>
+                </div>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-info-circle"></i> అర్హత ప్రమాణాలు</h3>
+                <ul>
+                  <li>వయస్సు 60 సంవత్సరాలు లేదా అంతకంటే ఎక్కువ</li>
+                  <li>పేదరిక రేఖకు దిగువన ఉన్న కుటుంబానికి (BPL) చెందినవారై ఉండాలి</li>
+                  <li>పెన్షన్ మొత్తం మారుతుంది: ₹200/నెల (60-79 సంవత్సరాలు) మరియు ₹500/నెల (80+ సంవత్సరాలు), దీనికి రాష్ట్ర ప్రభుత్వం అదనంగా కొంత మొత్తాన్ని జోడించవచ్చు</li>
+                </ul>
+              </div>
+              
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> సహాయం కావాలా?</h3>
+                <p>స్థానిక సామాజిక సంక్షేమ శాఖ లేదా గ్రామ పంచాయతీ/మునిసిపాలిటీని సంప్రదించండి</p>
+                <p>సాధారణ హెల్ప్‌లైన్: <strong>1800-123-4567</strong></p>
+              </div>
+            </div>
+          `;
+        } else {
+          content = `
+            <div class="modal-header">
+              <h2>💰 IGNOAPS (Indira Gandhi National Old Age Pension Scheme)</h2>
+              <p>Pension scheme for elderly citizens living Below Poverty Line</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">Respected ${userName}</div>
+                    <div class="modal-section">
+                <h3><i class="fas fa-link"></i> Official Links</h3>
+                <div class="link-group">
+                  <a href="https://web.umang.gov.in/landing/scheme/detail/nsap-indira-gandhi-national-old-age-pension-scheme_nsap-ignoaps.html" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> Visit Official Portal
+                  </a>
+                </div>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-info-circle"></i> Eligibility Criteria</h3>
+                <ul>
+                  <li>Age 60 years or above</li>
+                  <li>Must belong to a household living Below Poverty Line (BPL)</li>
+                  <li>Pension amount varies: ₹200/month (60-79 years) and ₹500/month (80+ years), often topped up by the State Government</li>
+                </ul>
+              </div>
+              
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> Need Help?</h3>
+                <p>Contact the local Social Welfare Department or Gram Panchayat/Municipality</p>
+                <p>General Helpline: <strong>1800-123-4567</strong></p>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // RSBY Scheme
+      else if (scheme === "rsby") {
+        if (language === "te") {
+          content = `
+            <div class="modal-header">
+              <h2>🩺 రాష్ట్రీయ స్వాస్థ్య బీమా యోజన (RSBY)</h2>
+              <p>అసంఘటిత రంగ కార్మికులు మరియు BPL కుటుంబాల కోసం ఆరోగ్య బీమా</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">గౌరవనీయ ${userName}</div>
+                <div class="modal-section">
+                <h3><i class="fas fa-link"></i> అధికారిక లింకులు</h3>
+                <div class="link-group">
+                  <a href="https://www.starhealth.in/health-insurance/rashtriya-swasthya-bima-yojana/" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> అధికారిక పోర్టల్‌ను సందర్శించండి
+                  </a>
+                </div>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-info-circle"></i> పథకం వివరాలు</h3>
+                <ul>
+                  <li>ఆసుపత్రిలో చేరడానికి ప్రతి కుటుంబానికి ఏటా ₹30,000 వరకు ఆరోగ్య కవరేజీని అందిస్తుంది</li>
+                  <li>హాస్పిటలైజేషన్ ఖర్చులు, ప్రసూతి మరియు ఇప్పటికే ఉన్న పరిస్థితులను కవర్ చేస్తుంది</li>
+                </ul>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-file-alt"></i> అర్హత</h3>
+                <p>రాష్ట్ర ప్రభుత్వం గుర్తించిన BPL కుటుంబాలు మరియు అసంఘటిత కార్మికుల నిర్దిష్ట వర్గాలు</p>
+              </div>
+              
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> సహాయం కావాలా?</h3>
+                <p>నమోదు వివరాల కోసం స్థానిక కార్మిక శాఖను సంప్రదించండి</p>
+                <p>సాధారణ హెల్ప్‌లైన్: <strong>1800-123-4567</strong></p>
+              </div>
+            </div>
+          `;
+        } else {
+          content = `
+            <div class="modal-header">
+              <h2>🩺 Rashtriya Swasthya Bima Yojana (RSBY)</h2>
+              <p>Health insurance for unorganized sector workers and BPL families</p>
+            </div>
+            <div class="modal-body">
+              <div class="user-greeting">Respected ${userName}</div>
+            <div class="modal-section">
+                <h3><i class="fas fa-link"></i> Official Links</h3>
+                <div class="link-group">
+                  <a href="https://www.starhealth.in/health-insurance/rashtriya-swasthya-bima-yojana/" target="_blank" class="link-btn">
+                    <i class="fas fa-external-link-alt"></i> Visit Official Portal
+                  </a>
+                </div>
+              </div>
+              
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-info-circle"></i> Scheme Details</h3>
+                <ul>
+                  <li>Provides a health cover of ₹30,000 per family per annum for hospitalization</li>
+                  <li>Covers hospitalization expenses, maternity, and pre-existing conditions</li>
+                </ul>
+              </div>
+              
+              <div class="modal-section">
+                <h3><i class="fas fa-file-alt"></i> Eligibility</h3>
+                <p>BPL families and certain categories of unorganized workers identified by the State Government</p>
+              </div>
+              
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> Need Help?</h3>
+                <p>Contact the local Labour Department for enrollment details</p>
+                <p>General Helpline: <strong>1800-123-4567</strong></p>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // Fallback for unknown schemes
+      else {
+        if (language === "te") {
+          content = `
+            <div class="modal-header">
+              <h2>⚠️ పథకం వివరాలు అందుబాటులో లేవు</h2>
+              <p>ఎంచుకున్న పథకం కోసం వివరణాత్మక సమాచారం ప్రస్తుతం సిద్ధం చేయబడుతోంది</p>
+            </div>
+            <div class="modal-body">
+              <p>తక్షణ సహాయం కోసం దయచేసి హెల్ప్‌లైన్ నంబర్‌కు కాల్ చేయండి:</p>
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> సాధారణ హెల్ప్‌లైన్</h3>
+                <p>టోల్ ఫ్రీ నంబర్: <strong>1800-123-4567</strong></p>
+              </div>
+            </div>
+          `;
+        } else {
+          content = `
+            <div class="modal-header">
+              <h2>⚠️ Scheme Details Not Available</h2>
+              <p>Detailed information for the selected scheme is currently under preparation</p>
+            </div>
+            <div class="modal-body">
+              <p>Please contact the helpline number for immediate assistance:</p>
+              <div class="help-section">
+                <h3><i class="fas fa-headset"></i> General Helpline</h3>
+                <p>Toll Free Number: <strong>1800-123-4567</strong></p>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      body.innerHTML = content;
+      modal.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.add("hidden");
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById("modal");
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    // Initialize progress bar
+    document.addEventListener('DOMContentLoaded', function() {
+      updateProgressBar();
+    });
+  </script>
+</body>
+</html>
